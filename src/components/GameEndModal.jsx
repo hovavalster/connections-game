@@ -1,7 +1,7 @@
 import { Trophy, SkullIcon, RotateCcw, LayoutGrid, ArrowLeft } from 'lucide-react';
 import { COLOR_THEMES } from '../data/boards';
 
-export default function GameEndModal({ status, board, mistakesMade, onRestart, onBackToLevels, onNextLevel, hasNext }) {
+export default function GameEndModal({ status, board, boardNumber, mistakesMade, onRestart, onBackToLevels, onNextLevel, hasNext }) {
   const won = status === 'won';
 
   return (
@@ -21,8 +21,8 @@ export default function GameEndModal({ status, board, mistakesMade, onRestart, o
           </h2>
           <p className="mt-2 text-stone-500 dark:text-stone-400">
             {won
-              ? `סיימתם את "${board.title}" עם ${mistakesMade} טעויות בלבד.`
-              : `הנה הקשרים של לוח "${board.title}" שלא הספקתם לפתור:`}
+              ? `סיימתם את לוח ${boardNumber} עם ${mistakesMade} טעויות בלבד.`
+              : `הנה הקשרים של לוח ${boardNumber} שלא הספקתם לפתור:`}
           </p>
         </div>
 

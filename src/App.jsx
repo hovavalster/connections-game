@@ -208,10 +208,7 @@ export default function App() {
             רמות
           </button>
           <div className="text-center">
-            <div className="text-xs font-bold uppercase tracking-wide text-stone-400 dark:text-stone-500">
-              לוח {boardIndex + 1}
-            </div>
-            <div className="font-extrabold">{board.title}</div>
+            <div className="text-lg font-extrabold">לוח {boardIndex + 1}</div>
           </div>
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </header>
@@ -296,6 +293,7 @@ export default function App() {
         <GameEndModal
           status={status}
           board={board}
+          boardNumber={boardIndex + 1}
           mistakesMade={MAX_LIVES - lives}
           onRestart={() => startBoard(boardIndex)}
           onBackToLevels={() => setScreen('levels')}

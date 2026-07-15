@@ -15,7 +15,7 @@ export default function LevelSelect({ boards, completedIds, onSelect }) {
         </p>
       </div>
 
-      <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
         {boards.map((board, i) => {
           const done = completedIds.has(board.id);
           return (
@@ -24,8 +24,8 @@ export default function LevelSelect({ boards, completedIds, onSelect }) {
               type="button"
               onClick={() => onSelect(i)}
               className={`
-                group relative flex items-center justify-between rounded-2xl border p-4 text-right
-                transition-all duration-150 ease-out active:scale-[0.98]
+                group relative flex aspect-square flex-col items-center justify-center gap-1 rounded-2xl border
+                transition-all duration-150 ease-out active:scale-[0.96]
                 ${
                   done
                     ? 'border-emerald-300 bg-emerald-50 dark:border-emerald-800 dark:bg-emerald-950/30'
@@ -33,17 +33,15 @@ export default function LevelSelect({ boards, completedIds, onSelect }) {
                 }
               `}
             >
-              <div>
-                <div className="text-xs font-bold uppercase tracking-wide text-stone-400 dark:text-stone-500">
-                  לוח {i + 1}
-                </div>
-                <div className="mt-0.5 font-extrabold text-stone-900 dark:text-stone-50">{board.title}</div>
-              </div>
               {done && (
-                <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-emerald-500 text-white">
-                  <Check size={18} />
+                <span className="absolute top-2 left-2 flex h-6 w-6 items-center justify-center rounded-full bg-emerald-500 text-white">
+                  <Check size={14} />
                 </span>
               )}
+              <span className="text-3xl font-extrabold text-stone-900 dark:text-stone-50">{i + 1}</span>
+              <span className="text-xs font-bold uppercase tracking-wide text-stone-400 dark:text-stone-500">
+                לוח
+              </span>
             </button>
           );
         })}
